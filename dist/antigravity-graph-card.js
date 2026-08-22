@@ -3,7 +3,7 @@
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const J = globalThis, pe = J.ShadowRoot && (J.ShadyCSS === void 0 || J.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, ue = Symbol(), be = /* @__PURE__ */ new WeakMap();
+const Q = globalThis, pe = Q.ShadowRoot && (Q.ShadyCSS === void 0 || Q.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, ue = Symbol(), be = /* @__PURE__ */ new WeakMap();
 let Ne = class {
   constructor(e, t, i) {
     if (this._$cssResult$ = !0, i !== ue) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
@@ -32,7 +32,7 @@ const Fe = (s) => new Ne(typeof s == "string" ? s : s + "", void 0, ue), ze = (s
 }, We = (s, e) => {
   if (pe) s.adoptedStyleSheets = e.map((t) => t instanceof CSSStyleSheet ? t : t.styleSheet);
   else for (const t of e) {
-    const i = document.createElement("style"), o = J.litNonce;
+    const i = document.createElement("style"), o = Q.litNonce;
     o !== void 0 && i.setAttribute("nonce", o), i.textContent = t.cssText, s.appendChild(i);
   }
 }, xe = pe ? (s) => s : (s) => s instanceof CSSStyleSheet ? ((e) => {
@@ -45,7 +45,7 @@ const Fe = (s) => new Ne(typeof s == "string" ? s : s + "", void 0, ue), ze = (s
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: Ze, defineProperty: Xe, getOwnPropertyDescriptor: Ke, getOwnPropertyNames: Je, getOwnPropertySymbols: Qe, getPrototypeOf: et } = Object, T = globalThis, we = T.trustedTypes, tt = we ? we.emptyScript : "", le = T.reactiveElementPolyfillSupport, V = (s, e) => s, Q = { toAttribute(s, e) {
+const { is: Ze, defineProperty: Xe, getOwnPropertyDescriptor: Ke, getOwnPropertyNames: Je, getOwnPropertySymbols: Qe, getPrototypeOf: et } = Object, T = globalThis, we = T.trustedTypes, tt = we ? we.emptyScript : "", le = T.reactiveElementPolyfillSupport, V = (s, e) => s, ee = { toAttribute(s, e) {
   switch (e) {
     case Boolean:
       s = s ? tt : null;
@@ -73,7 +73,7 @@ const { is: Ze, defineProperty: Xe, getOwnPropertyDescriptor: Ke, getOwnProperty
       }
   }
   return t;
-} }, me = (s, e) => !Ze(s, e), Ae = { attribute: !0, type: String, converter: Q, reflect: !1, useDefault: !1, hasChanged: me };
+} }, me = (s, e) => !Ze(s, e), Ae = { attribute: !0, type: String, converter: ee, reflect: !1, useDefault: !1, hasChanged: me };
 Symbol.metadata ?? (Symbol.metadata = Symbol("metadata")), T.litPropertyMetadata ?? (T.litPropertyMetadata = /* @__PURE__ */ new WeakMap());
 let N = class extends HTMLElement {
   static addInitializer(e) {
@@ -184,7 +184,7 @@ let N = class extends HTMLElement {
     var r;
     const i = this.constructor.elementProperties.get(e), o = this.constructor._$Eu(e, i);
     if (o !== void 0 && i.reflect === !0) {
-      const n = (((r = i.converter) == null ? void 0 : r.toAttribute) !== void 0 ? i.converter : Q).toAttribute(t, i.type);
+      const n = (((r = i.converter) == null ? void 0 : r.toAttribute) !== void 0 ? i.converter : ee).toAttribute(t, i.type);
       this._$Em = e, n == null ? this.removeAttribute(o) : this.setAttribute(o, n), this._$Em = null;
     }
   }
@@ -192,7 +192,7 @@ let N = class extends HTMLElement {
     var r, n;
     const i = this.constructor, o = i._$Eh.get(e);
     if (o !== void 0 && this._$Em !== o) {
-      const l = i.getPropertyOptions(o), a = typeof l.converter == "function" ? { fromAttribute: l.converter } : ((r = l.converter) == null ? void 0 : r.fromAttribute) !== void 0 ? l.converter : Q;
+      const l = i.getPropertyOptions(o), a = typeof l.converter == "function" ? { fromAttribute: l.converter } : ((r = l.converter) == null ? void 0 : r.fromAttribute) !== void 0 ? l.converter : ee;
       this._$Em = o;
       const c = a.fromAttribute(t, l.type);
       this[o] = c ?? ((n = this._$Ej) == null ? void 0 : n.get(o)) ?? c, this._$Em = null;
@@ -284,7 +284,7 @@ N.elementStyles = [], N.shadowRootOptions = { mode: "open" }, N[V("elementProper
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const q = globalThis, Ee = (s) => s, ee = q.trustedTypes, Se = ee ? ee.createPolicy("lit-html", { createHTML: (s) => s }) : void 0, Le = "$lit$", P = `lit$${Math.random().toFixed(9).slice(2)}$`, Ie = "?" + P, st = `<${Ie}>`, R = document, Y = () => R.createComment(""), F = (s) => s === null || typeof s != "object" && typeof s != "function", fe = Array.isArray, it = (s) => fe(s) || typeof (s == null ? void 0 : s[Symbol.iterator]) == "function", he = `[ 	
+const q = globalThis, Ee = (s) => s, te = q.trustedTypes, Se = te ? te.createPolicy("lit-html", { createHTML: (s) => s }) : void 0, Le = "$lit$", P = `lit$${Math.random().toFixed(9).slice(2)}$`, Ie = "?" + P, st = `<${Ie}>`, R = document, Y = () => R.createComment(""), F = (s) => s === null || typeof s != "object" && typeof s != "function", fe = Array.isArray, it = (s) => fe(s) || typeof (s == null ? void 0 : s[Symbol.iterator]) == "function", he = `[ 	
 \f\r]`, G = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Me = /-->/g, Ce = />/g, k = RegExp(`>|${he}(?:([^\\s"'>=/]+)(${he}*=${he}*(?:[^ 	
 \f\r"'\`<>=]|("|')|))|$)`, "g"), Pe = /'/g, Te = /"/g, je = /^(?:script|style|textarea|title)$/i, ot = (s) => (e, ...t) => ({ _$litType$: s, strings: e, values: t }), u = ot(1), L = Symbol.for("lit-noChange"), d = Symbol.for("lit-nothing"), He = /* @__PURE__ */ new WeakMap(), U = R.createTreeWalker(R, 129);
 function Be(s, e) {
@@ -296,10 +296,10 @@ const nt = (s, e) => {
   let o, r = e === 2 ? "<svg>" : e === 3 ? "<math>" : "", n = G;
   for (let l = 0; l < t; l++) {
     const a = s[l];
-    let c, p, h = -1, g = 0;
-    for (; g < a.length && (n.lastIndex = g, p = n.exec(a), p !== null); ) g = n.lastIndex, n === G ? p[1] === "!--" ? n = Me : p[1] !== void 0 ? n = Ce : p[2] !== void 0 ? (je.test(p[2]) && (o = RegExp("</" + p[2], "g")), n = k) : p[3] !== void 0 && (n = k) : n === k ? p[0] === ">" ? (n = o ?? G, h = -1) : p[1] === void 0 ? h = -2 : (h = n.lastIndex - p[2].length, c = p[1], n = p[3] === void 0 ? k : p[3] === '"' ? Te : Pe) : n === Te || n === Pe ? n = k : n === Me || n === Ce ? n = G : (n = k, o = void 0);
-    const f = n === k && s[l + 1].startsWith("/>") ? " " : "";
-    r += n === G ? a + st : h >= 0 ? (i.push(c), a.slice(0, h) + Le + a.slice(h) + P + f) : a + P + (h === -2 ? l : f);
+    let c, p, h = -1, _ = 0;
+    for (; _ < a.length && (n.lastIndex = _, p = n.exec(a), p !== null); ) _ = n.lastIndex, n === G ? p[1] === "!--" ? n = Me : p[1] !== void 0 ? n = Ce : p[2] !== void 0 ? (je.test(p[2]) && (o = RegExp("</" + p[2], "g")), n = k) : p[3] !== void 0 && (n = k) : n === k ? p[0] === ">" ? (n = o ?? G, h = -1) : p[1] === void 0 ? h = -2 : (h = n.lastIndex - p[2].length, c = p[1], n = p[3] === void 0 ? k : p[3] === '"' ? Te : Pe) : n === Te || n === Pe ? n = k : n === Me || n === Ce ? n = G : (n = k, o = void 0);
+    const g = n === k && s[l + 1].startsWith("/>") ? " " : "";
+    r += n === G ? a + st : h >= 0 ? (i.push(c), a.slice(0, h) + Le + a.slice(h) + P + g) : a + P + (h === -2 ? l : g);
   }
   return [Be(s, r + (s[t] || "<?>") + (e === 2 ? "</svg>" : e === 3 ? "</math>" : "")), i];
 };
@@ -316,15 +316,15 @@ class W {
     for (; (o = U.nextNode()) !== null && a.length < l; ) {
       if (o.nodeType === 1) {
         if (o.hasAttributes()) for (const h of o.getAttributeNames()) if (h.endsWith(Le)) {
-          const g = p[n++], f = o.getAttribute(h).split(P), x = /([.?@])?(.*)/.exec(g);
-          a.push({ type: 1, index: r, name: x[2], strings: f, ctor: x[1] === "." ? at : x[1] === "?" ? lt : x[1] === "@" ? ht : te }), o.removeAttribute(h);
+          const _ = p[n++], g = o.getAttribute(h).split(P), A = /([.?@])?(.*)/.exec(_);
+          a.push({ type: 1, index: r, name: A[2], strings: g, ctor: A[1] === "." ? at : A[1] === "?" ? lt : A[1] === "@" ? ht : se }), o.removeAttribute(h);
         } else h.startsWith(P) && (a.push({ type: 6, index: r }), o.removeAttribute(h));
         if (je.test(o.tagName)) {
-          const h = o.textContent.split(P), g = h.length - 1;
-          if (g > 0) {
-            o.textContent = ee ? ee.emptyScript : "";
-            for (let f = 0; f < g; f++) o.append(h[f], Y()), U.nextNode(), a.push({ type: 2, index: ++r });
-            o.append(h[g], Y());
+          const h = o.textContent.split(P), _ = h.length - 1;
+          if (_ > 0) {
+            o.textContent = te ? te.emptyScript : "";
+            for (let g = 0; g < _; g++) o.append(h[g], Y()), U.nextNode(), a.push({ type: 2, index: ++r });
+            o.append(h[_], Y());
           }
         }
       } else if (o.nodeType === 8) if (o.data === Ie) a.push({ type: 2, index: r });
@@ -438,7 +438,7 @@ class Z {
     this._$AM === void 0 && (this._$Cv = e, (t = this._$AP) == null || t.call(this, e));
   }
 }
-class te {
+class se {
   get tagName() {
     return this.element.tagName;
   }
@@ -463,7 +463,7 @@ class te {
     e === d ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
   }
 }
-class at extends te {
+class at extends se {
   constructor() {
     super(...arguments), this.type = 3;
   }
@@ -471,7 +471,7 @@ class at extends te {
     this.element[this.name] = e === d ? void 0 : e;
   }
 }
-class lt extends te {
+class lt extends se {
   constructor() {
     super(...arguments), this.type = 4;
   }
@@ -479,7 +479,7 @@ class lt extends te {
     this.element.toggleAttribute(this.name, !!e && e !== d);
   }
 }
-class ht extends te {
+class ht extends se {
   constructor(e, t, i, o, r) {
     super(e, t, i, o, r), this.type = 5;
   }
@@ -566,7 +566,7 @@ const Ge = (s) => (e, t) => {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const pt = { attribute: !0, type: String, converter: Q, reflect: !1, hasChanged: me }, ut = (s = pt, e, t) => {
+const pt = { attribute: !0, type: String, converter: ee, reflect: !1, hasChanged: me }, ut = (s = pt, e, t) => {
   const { kind: i, metadata: o } = t;
   let r = globalThis.litPropertyMetadata.get(o);
   if (r === void 0 && globalThis.litPropertyMetadata.set(o, r = /* @__PURE__ */ new Map()), i === "setter" && ((s = Object.create(s)).wrapped = !0), r.set(t.name, s), i === "accessor") {
@@ -746,54 +746,58 @@ let H = class extends z {
       const n = [], l = this.config.points_per_hour ?? 4, a = 3600 * 1e3 / l;
       s.forEach((c, p) => {
         var $e, ve, ye;
-        const h = this.hass.states[c], g = r.find(($) => $.length > 0 && $[0].entity_id === c) || [], f = (($e = this.config.entities) == null ? void 0 : $e[p]) || {}, x = f.name || this.config.name || ((ve = h == null ? void 0 : h.attributes) == null ? void 0 : ve.friendly_name) || c, D = ((ye = h == null ? void 0 : h.attributes) == null ? void 0 : ye.unit_of_measurement) || "";
-        let _ = f.color || (p === 0 ? "var(--primary-color, #03a9f4)" : `hsl(${p * 90 + 30}, 85%, 55%)`);
-        const m = [];
-        if (g.forEach(($) => {
-          const y = parseFloat($.state);
-          if (!isNaN(y)) {
-            const S = new Date($.last_updated || $.last_changed).getTime();
-            m.push({ x: S, y });
+        const h = this.hass.states[c], _ = r.find((v) => v.length > 0 && v[0].entity_id === c) || [], g = (($e = this.config.entities) == null ? void 0 : $e[p]) || {}, A = g.name || this.config.name || ((ve = h == null ? void 0 : h.attributes) == null ? void 0 : ve.friendly_name) || c, D = ((ye = h == null ? void 0 : h.attributes) == null ? void 0 : ye.unit_of_measurement) || "";
+        let $ = g.color || (p === 0 ? "var(--primary-color, #03a9f4)" : `hsl(${p * 90 + 30}, 85%, 55%)`);
+        const f = [];
+        if (_.forEach((v) => {
+          const x = parseFloat(v.state);
+          if (!isNaN(x)) {
+            const w = new Date(v.last_updated || v.last_changed).getTime();
+            f.push({ x: w, y: x });
           }
         }), h && !isNaN(parseFloat(h.state))) {
-          const $ = parseFloat(h.state), y = Date.now();
-          (m.length === 0 || m[m.length - 1].x < y - 1e4) && m.push({ x: y, y: $ });
+          const v = parseFloat(h.state), x = Date.now();
+          (f.length === 0 || f[f.length - 1].x < x - 1e4) && f.push({ x, y: v });
         }
-        const E = [];
-        if (m.length > 0) {
-          const $ = Date.now() - e * 3600 * 1e3, y = Math.ceil(e * 3600 * 1e3 / a), S = Array.from({ length: y }, () => []);
-          for (let C = 0; C < m.length; C++) {
-            const b = m[C], w = Math.floor((b.x - $) / a);
-            w >= 0 && w < y && S[w].push(b.y);
+        const C = [];
+        if (f.length > 0) {
+          const v = Date.now() - e * 3600 * 1e3, x = Math.ceil(e * 3600 * 1e3 / a), w = this.config.aggregate_func || "avg", J = w === "median", ae = [];
+          for (let M = 0; M < x; M++)
+            ae.push({ count: 0, sum: 0, min: 1 / 0, max: -1 / 0, first: 0, last: 0 });
+          for (let M = 0; M < f.length; M++) {
+            const m = f[M], E = Math.floor((m.x - v) / a);
+            if (E >= 0 && E < x) {
+              const y = ae[E];
+              y.count === 0 ? (y.count = 1, y.sum = m.y, y.min = m.y, y.max = m.y, y.first = m.y, y.last = m.y, J && (y.values = [m.y])) : (y.count++, y.sum += m.y, m.y < y.min && (y.min = m.y), m.y > y.max && (y.max = m.y), y.last = m.y, J && y.values.push(m.y));
+            }
           }
-          const M = this.config.aggregate_func || "avg";
-          for (let C = 0; C < y; C++) {
-            const b = S[C];
-            if (b.length > 0) {
-              let w = 0;
-              M === "min" ? w = Math.min(...b) : M === "max" ? w = Math.max(...b) : M === "median" ? w = Ue(b) : M === "sum" ? w = b.reduce((re, ae) => re + ae, 0) : M === "last" ? w = b[b.length - 1] : M === "first" ? w = b[0] : w = b.reduce((re, ae) => re + ae, 0) / b.length, E.push({ x: $ + C * a + a / 2, y: w });
+          for (let M = 0; M < x; M++) {
+            const m = ae[M];
+            if (m.count > 0) {
+              let E = 0;
+              w === "min" ? E = m.min : w === "max" ? E = m.max : w === "median" && m.values ? E = Ue(m.values) : w === "sum" ? E = m.sum : w === "last" ? E = m.last : w === "first" ? E = m.first : E = m.sum / m.count, C.push({ x: v + M * a + a / 2, y: E });
             }
           }
         }
-        const v = E.map(($) => $.y), se = v.length ? Math.min(...v) : 0, ie = v.length ? Math.max(...v) : 0, oe = v.reduce(($, y) => $ + y, 0), K = v.length ? oe / v.length : 0, A = Ue(v), Ve = _t(v, K), ne = v.length ? v[v.length - 1] : 0, qe = v.length ? v[0] : 0, Ye = ne - qe;
+        const b = C.map((v) => v.y), ie = b.length ? Math.min(...b) : 0, oe = b.length ? Math.max(...b) : 0, ne = b.reduce((v, x) => v + x, 0), K = b.length ? ne / b.length : 0, S = Ue(b), Ve = _t(b, K), re = b.length ? b[b.length - 1] : 0, qe = b.length ? b[0] : 0, Ye = re - qe;
         if (this.config.color_thresholds && this.config.color_thresholds.length > 0) {
-          const y = [...this.config.color_thresholds].sort((S, M) => M.value - S.value).find((S) => ne >= S.value);
-          y && (_ = y.color);
+          const x = [...this.config.color_thresholds].sort((w, J) => J.value - w.value).find((w) => re >= w.value);
+          x && ($ = x.color);
         }
         n.push({
           entityId: c,
-          name: x,
+          name: A,
           unit: D,
-          color: _,
-          points: E,
-          min: Math.round(se * 10) / 10,
-          max: Math.round(ie * 10) / 10,
+          color: $,
+          points: C,
+          min: Math.round(ie * 10) / 10,
+          max: Math.round(oe * 10) / 10,
           avg: Math.round(K * 10) / 10,
-          median: Math.round(A * 10) / 10,
+          median: Math.round(S * 10) / 10,
           stddev: Math.round(Ve * 100) / 100,
-          current: Math.round(ne * 10) / 10,
+          current: Math.round(re * 10) / 10,
           trend: Math.round(Ye * 10) / 10,
-          yAxis: f.y_axis || "left"
+          yAxis: g.y_axis || "left"
         });
       }), this._graphData = n;
     } catch (o) {
@@ -821,21 +825,21 @@ let H = class extends z {
       const a = Math.max(0, Math.min(1, l / e)), c = i + a * (o - i), p = this._graphData[0];
       if (!p || p.points.length === 0) return;
       const h = p.points;
-      let g = 0, f = h.length - 1;
-      for (; g <= f; ) {
-        const A = Math.floor((g + f) / 2);
-        if (h[A].x < c) g = A + 1;
-        else if (h[A].x > c) f = A - 1;
+      let _ = 0, g = h.length - 1;
+      for (; _ <= g; ) {
+        const S = Math.floor((_ + g) / 2);
+        if (h[S].x < c) _ = S + 1;
+        else if (h[S].x > c) g = S - 1;
         else {
-          g = A;
+          _ = S;
           break;
         }
       }
-      const x = Math.max(0, Math.min(h.length - 1, g)), D = h[x], _ = x > 0 ? h[x - 1] : D, m = Math.abs(D.x - c) < Math.abs(_.x - c) ? D : _, E = this.config.y_min !== void 0 ? this.config.y_min : Math.min(...h.map((A) => A.y)), se = (this.config.y_max !== void 0 ? this.config.y_max : Math.max(...h.map((A) => A.y))) - E || 1, ie = (m.x - i) / (o - i || 1) * e, oe = t - (m.y - E) / se * t, K = new Date(m.x).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const A = Math.max(0, Math.min(h.length - 1, _)), D = h[A], $ = A > 0 ? h[A - 1] : D, f = Math.abs(D.x - c) < Math.abs($.x - c) ? D : $, C = this.config.y_min !== void 0 ? this.config.y_min : Math.min(...h.map((S) => S.y)), ie = (this.config.y_max !== void 0 ? this.config.y_max : Math.max(...h.map((S) => S.y))) - C || 1, oe = (f.x - i) / (o - i || 1) * e, ne = t - (f.y - C) / ie * t, K = new Date(f.x).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       this._hoverPoint = {
-        x: ie,
-        y: oe,
-        val: Math.round(m.y * 100) / 100,
+        x: oe,
+        y: ne,
+        val: Math.round(f.y * 100) / 100,
         time: K,
         name: p.name,
         unit: p.unit,
@@ -966,27 +970,27 @@ let H = class extends z {
 
         ${this._graphData.map((n, l) => {
       if (n.points.length < 2) return d;
-      const a = this.config.y_min !== void 0 ? this.config.y_min : Math.min(...n.points.map((_) => _.y)), p = (this.config.y_max !== void 0 ? this.config.y_max : Math.max(...n.points.map((_) => _.y))) - a || 1, h = n.points.map((_) => ({
-        x: (_.x - i) / p ? (_.x - i) / r * e : 0,
-        y: s - (_.y - a) / p * s
-      })), g = this.config.curve_mode || "smooth";
-      let f = "";
-      g === "smooth" ? f = this._getBezierPath(h) : g === "stepped" ? f = h.reduce((_, m, E) => E === 0 ? `M ${m.x},${m.y}` : `${_} H ${m.x} V ${m.y}`, "") : f = h.reduce((_, m, E) => E === 0 ? `M ${m.x},${m.y}` : `${_} L ${m.x},${m.y}`, "");
-      const x = `${f} L ${h[h.length - 1].x},${s} L ${h[0].x},${s} Z`, D = this.config.line_width ?? 3;
+      const a = this.config.y_min !== void 0 ? this.config.y_min : Math.min(...n.points.map(($) => $.y)), p = (this.config.y_max !== void 0 ? this.config.y_max : Math.max(...n.points.map(($) => $.y))) - a || 1, h = n.points.map(($) => ({
+        x: ($.x - i) / p ? ($.x - i) / r * e : 0,
+        y: s - ($.y - a) / p * s
+      })), _ = this.config.curve_mode || "smooth";
+      let g = "";
+      _ === "smooth" ? g = this._getBezierPath(h) : _ === "stepped" ? g = h.reduce(($, f, C) => C === 0 ? `M ${f.x},${f.y}` : `${$} H ${f.x} V ${f.y}`, "") : g = h.reduce(($, f, C) => C === 0 ? `M ${f.x},${f.y}` : `${$} L ${f.x},${f.y}`, "");
+      const A = `${g} L ${h[h.length - 1].x},${s} L ${h[0].x},${s} Z`, D = this.config.line_width ?? 3;
       return u`
             ${this.config.show_fill !== !1 ? u`
-              <path d="${x}" fill="url(#grad-${l})" />
+              <path d="${A}" fill="url(#grad-${l})" />
             ` : d}
             
-            <path d="${f}" 
+            <path d="${g}" 
                   fill="none" 
                   stroke="${n.color}" 
                   stroke-width="${D}" 
                   stroke-linecap="round" 
                   stroke-linejoin="round" />
 
-            ${this.config.show_points ? h.map((_) => u`
-              <circle cx="${_.x}" cy="${_.y}" r="${this.config.point_size ?? 4}" fill="${n.color}" stroke="#ffffff" stroke-width="1.5" />
+            ${this.config.show_points ? h.map(($) => u`
+              <circle cx="${$.x}" cy="${$.y}" r="${this.config.point_size ?? 4}" fill="${n.color}" stroke="#ffffff" stroke-width="1.5" />
             `) : d}
           `;
     })}

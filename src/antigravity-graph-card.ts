@@ -233,33 +233,64 @@ export class AntigravityGraphCard extends LitElement {
           }
         }
 
-        // Single-Pass O(N) Bucket Aggregation Engine
+        // Single-Pass O(N) Streaming Compact Bucket Aggregation Engine (Zero-Allocation Reducer)
         const points: DataPoint[] = [];
         if (rawPoints.length > 0) {
           const startTimeMs = Date.now() - hours * 3600 * 1000;
           const numBuckets = Math.ceil((hours * 3600 * 1000) / bucketMs);
-          const buckets: number[][] = Array.from({ length: numBuckets }, () => []);
+          const func = this.config.aggregate_func || 'avg';
+          const isMedian = func === 'median';
+
+          interface CompactBucket {
+            count: number;
+            sum: number;
+            min: number;
+            max: number;
+            first: number;
+            last: number;
+            values?: number[];
+          }
+
+          const buckets: CompactBucket[] = [];
+          for (let b = 0; b < numBuckets; b++) {
+            buckets.push({ count: 0, sum: 0, min: Infinity, max: -Infinity, first: 0, last: 0 });
+          }
 
           for (let i = 0; i < rawPoints.length; i++) {
             const p = rawPoints[i];
             const bIdx = Math.floor((p.x - startTimeMs) / bucketMs);
             if (bIdx >= 0 && bIdx < numBuckets) {
-              buckets[bIdx].push(p.y);
+              const b = buckets[bIdx];
+              if (b.count === 0) {
+                b.count = 1;
+                b.sum = p.y;
+                b.min = p.y;
+                b.max = p.y;
+                b.first = p.y;
+                b.last = p.y;
+                if (isMedian) b.values = [p.y];
+              } else {
+                b.count++;
+                b.sum += p.y;
+                if (p.y < b.min) b.min = p.y;
+                if (p.y > b.max) b.max = p.y;
+                b.last = p.y;
+                if (isMedian) b.values!.push(p.y);
+              }
             }
           }
 
-          const func = this.config.aggregate_func || 'avg';
           for (let b = 0; b < numBuckets; b++) {
-            const bucketVals = buckets[b];
-            if (bucketVals.length > 0) {
+            const bucket = buckets[b];
+            if (bucket.count > 0) {
               let aggregatedVal = 0;
-              if (func === 'min') aggregatedVal = Math.min(...bucketVals);
-              else if (func === 'max') aggregatedVal = Math.max(...bucketVals);
-              else if (func === 'median') aggregatedVal = calcMedian(bucketVals);
-              else if (func === 'sum') aggregatedVal = bucketVals.reduce((a, b) => a + b, 0);
-              else if (func === 'last') aggregatedVal = bucketVals[bucketVals.length - 1];
-              else if (func === 'first') aggregatedVal = bucketVals[0];
-              else aggregatedVal = bucketVals.reduce((a, b) => a + b, 0) / bucketVals.length;
+              if (func === 'min') aggregatedVal = bucket.min;
+              else if (func === 'max') aggregatedVal = bucket.max;
+              else if (func === 'median' && bucket.values) aggregatedVal = calcMedian(bucket.values);
+              else if (func === 'sum') aggregatedVal = bucket.sum;
+              else if (func === 'last') aggregatedVal = bucket.last;
+              else if (func === 'first') aggregatedVal = bucket.first;
+              else aggregatedVal = bucket.sum / bucket.count;
 
               points.push({ x: startTimeMs + b * bucketMs + bucketMs / 2, y: aggregatedVal });
             }
