@@ -5,6 +5,7 @@
   "main": "dist/antigravity-graph-card.js",
   "scripts": {
     "build": "vite build",
+    "check": "tsc --noEmit",
     "dev": "vite"
   },
   "dependencies": {

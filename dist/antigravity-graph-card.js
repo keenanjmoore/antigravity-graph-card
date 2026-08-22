@@ -3,16 +3,16 @@
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const J = globalThis, de = J.ShadowRoot && (J.ShadyCSS === void 0 || J.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, pe = Symbol(), be = /* @__PURE__ */ new WeakMap();
-let Re = class {
+const J = globalThis, pe = J.ShadowRoot && (J.ShadyCSS === void 0 || J.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, ue = Symbol(), be = /* @__PURE__ */ new WeakMap();
+let Ne = class {
   constructor(e, t, i) {
-    if (this._$cssResult$ = !0, i !== pe) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+    if (this._$cssResult$ = !0, i !== ue) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = e, this.t = t;
   }
   get styleSheet() {
     let e = this.o;
     const t = this.t;
-    if (de && e === void 0) {
+    if (pe && e === void 0) {
       const i = t !== void 0 && t.length === 1;
       i && (e = be.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), i && be.set(t, e));
     }
@@ -22,33 +22,33 @@ let Re = class {
     return this.cssText;
   }
 };
-const qe = (s) => new Re(typeof s == "string" ? s : s + "", void 0, pe), Ne = (s, ...e) => {
+const Fe = (s) => new Ne(typeof s == "string" ? s : s + "", void 0, ue), ze = (s, ...e) => {
   const t = s.length === 1 ? s[0] : e.reduce((i, o, r) => i + ((n) => {
     if (n._$cssResult$ === !0) return n.cssText;
     if (typeof n == "number") return n;
     throw Error("Value passed to 'css' function must be a 'css' function result: " + n + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
   })(o) + s[r + 1], s[0]);
-  return new Re(t, s, pe);
-}, Fe = (s, e) => {
-  if (de) s.adoptedStyleSheets = e.map((t) => t instanceof CSSStyleSheet ? t : t.styleSheet);
+  return new Ne(t, s, ue);
+}, We = (s, e) => {
+  if (pe) s.adoptedStyleSheets = e.map((t) => t instanceof CSSStyleSheet ? t : t.styleSheet);
   else for (const t of e) {
     const i = document.createElement("style"), o = J.litNonce;
     o !== void 0 && i.setAttribute("nonce", o), i.textContent = t.cssText, s.appendChild(i);
   }
-}, xe = de ? (s) => s : (s) => s instanceof CSSStyleSheet ? ((e) => {
+}, xe = pe ? (s) => s : (s) => s instanceof CSSStyleSheet ? ((e) => {
   let t = "";
   for (const i of e.cssRules) t += i.cssText;
-  return qe(t);
+  return Fe(t);
 })(s) : s;
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: Ye, defineProperty: We, getOwnPropertyDescriptor: Ze, getOwnPropertyNames: Xe, getOwnPropertySymbols: Je, getPrototypeOf: Ke } = Object, k = globalThis, we = k.trustedTypes, Qe = we ? we.emptyScript : "", ae = k.reactiveElementPolyfillSupport, G = (s, e) => s, K = { toAttribute(s, e) {
+const { is: Ze, defineProperty: Xe, getOwnPropertyDescriptor: Ke, getOwnPropertyNames: Je, getOwnPropertySymbols: Qe, getPrototypeOf: et } = Object, T = globalThis, we = T.trustedTypes, tt = we ? we.emptyScript : "", le = T.reactiveElementPolyfillSupport, V = (s, e) => s, Q = { toAttribute(s, e) {
   switch (e) {
     case Boolean:
-      s = s ? Qe : null;
+      s = s ? tt : null;
       break;
     case Object:
     case Array:
@@ -73,9 +73,9 @@ const { is: Ye, defineProperty: We, getOwnPropertyDescriptor: Ze, getOwnProperty
       }
   }
   return t;
-} }, ue = (s, e) => !Ye(s, e), Ae = { attribute: !0, type: String, converter: K, reflect: !1, useDefault: !1, hasChanged: ue };
-Symbol.metadata ?? (Symbol.metadata = Symbol("metadata")), k.litPropertyMetadata ?? (k.litPropertyMetadata = /* @__PURE__ */ new WeakMap());
-let R = class extends HTMLElement {
+} }, me = (s, e) => !Ze(s, e), Ae = { attribute: !0, type: String, converter: Q, reflect: !1, useDefault: !1, hasChanged: me };
+Symbol.metadata ?? (Symbol.metadata = Symbol("metadata")), T.litPropertyMetadata ?? (T.litPropertyMetadata = /* @__PURE__ */ new WeakMap());
+let N = class extends HTMLElement {
   static addInitializer(e) {
     this._$Ei(), (this.l ?? (this.l = [])).push(e);
   }
@@ -85,11 +85,11 @@ let R = class extends HTMLElement {
   static createProperty(e, t = Ae) {
     if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
       const i = Symbol(), o = this.getPropertyDescriptor(e, i, t);
-      o !== void 0 && We(this.prototype, e, o);
+      o !== void 0 && Xe(this.prototype, e, o);
     }
   }
   static getPropertyDescriptor(e, t, i) {
-    const { get: o, set: r } = Ze(this.prototype, e) ?? { get() {
+    const { get: o, set: r } = Ke(this.prototype, e) ?? { get() {
       return this[t];
     }, set(n) {
       this[t] = n;
@@ -103,14 +103,14 @@ let R = class extends HTMLElement {
     return this.elementProperties.get(e) ?? Ae;
   }
   static _$Ei() {
-    if (this.hasOwnProperty(G("elementProperties"))) return;
-    const e = Ke(this);
+    if (this.hasOwnProperty(V("elementProperties"))) return;
+    const e = et(this);
     e.finalize(), e.l !== void 0 && (this.l = [...e.l]), this.elementProperties = new Map(e.elementProperties);
   }
   static finalize() {
-    if (this.hasOwnProperty(G("finalized"))) return;
-    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(G("properties"))) {
-      const t = this.properties, i = [...Xe(t), ...Je(t)];
+    if (this.hasOwnProperty(V("finalized"))) return;
+    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(V("properties"))) {
+      const t = this.properties, i = [...Je(t), ...Qe(t)];
       for (const o of i) this.createProperty(o, t[o]);
     }
     const e = this[Symbol.metadata];
@@ -159,7 +159,7 @@ let R = class extends HTMLElement {
   }
   createRenderRoot() {
     const e = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return Fe(e, this.constructor.elementStyles), e;
+    return We(e, this.constructor.elementStyles), e;
   }
   connectedCallback() {
     var e;
@@ -184,7 +184,7 @@ let R = class extends HTMLElement {
     var r;
     const i = this.constructor.elementProperties.get(e), o = this.constructor._$Eu(e, i);
     if (o !== void 0 && i.reflect === !0) {
-      const n = (((r = i.converter) == null ? void 0 : r.toAttribute) !== void 0 ? i.converter : K).toAttribute(t, i.type);
+      const n = (((r = i.converter) == null ? void 0 : r.toAttribute) !== void 0 ? i.converter : Q).toAttribute(t, i.type);
       this._$Em = e, n == null ? this.removeAttribute(o) : this.setAttribute(o, n), this._$Em = null;
     }
   }
@@ -192,7 +192,7 @@ let R = class extends HTMLElement {
     var r, n;
     const i = this.constructor, o = i._$Eh.get(e);
     if (o !== void 0 && this._$Em !== o) {
-      const l = i.getPropertyOptions(o), a = typeof l.converter == "function" ? { fromAttribute: l.converter } : ((r = l.converter) == null ? void 0 : r.fromAttribute) !== void 0 ? l.converter : K;
+      const l = i.getPropertyOptions(o), a = typeof l.converter == "function" ? { fromAttribute: l.converter } : ((r = l.converter) == null ? void 0 : r.fromAttribute) !== void 0 ? l.converter : Q;
       this._$Em = o;
       const c = a.fromAttribute(t, l.type);
       this[o] = c ?? ((n = this._$Ej) == null ? void 0 : n.get(o)) ?? c, this._$Em = null;
@@ -202,7 +202,7 @@ let R = class extends HTMLElement {
     var n;
     if (e !== void 0) {
       const l = this.constructor;
-      if (o === !1 && (r = this[e]), i ?? (i = l.getPropertyOptions(e)), !((i.hasChanged ?? ue)(r, t) || i.useDefault && i.reflect && r === ((n = this._$Ej) == null ? void 0 : n.get(e)) && !this.hasAttribute(l._$Eu(e, i)))) return;
+      if (o === !1 && (r = this[e]), i ?? (i = l.getPropertyOptions(e)), !((i.hasChanged ?? me)(r, t) || i.useDefault && i.reflect && r === ((n = this._$Ej) == null ? void 0 : n.get(e)) && !this.hasAttribute(l._$Eu(e, i)))) return;
       this.C(e, t, i);
     }
     this.isUpdatePending === !1 && (this._$ES = this._$EP());
@@ -278,76 +278,76 @@ let R = class extends HTMLElement {
   firstUpdated(e) {
   }
 };
-R.elementStyles = [], R.shadowRootOptions = { mode: "open" }, R[G("elementProperties")] = /* @__PURE__ */ new Map(), R[G("finalized")] = /* @__PURE__ */ new Map(), ae == null || ae({ ReactiveElement: R }), (k.reactiveElementVersions ?? (k.reactiveElementVersions = [])).push("2.1.2");
+N.elementStyles = [], N.shadowRootOptions = { mode: "open" }, N[V("elementProperties")] = /* @__PURE__ */ new Map(), N[V("finalized")] = /* @__PURE__ */ new Map(), le == null || le({ ReactiveElement: N }), (T.reactiveElementVersions ?? (T.reactiveElementVersions = [])).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const V = globalThis, Ee = (s) => s, Q = V.trustedTypes, Se = Q ? Q.createPolicy("lit-html", { createHTML: (s) => s }) : void 0, ze = "$lit$", C = `lit$${Math.random().toFixed(9).slice(2)}$`, Le = "?" + C, et = `<${Le}>`, O = document, q = () => O.createComment(""), F = (s) => s === null || typeof s != "object" && typeof s != "function", me = Array.isArray, tt = (s) => me(s) || typeof (s == null ? void 0 : s[Symbol.iterator]) == "function", le = `[ 	
-\f\r]`, B = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Me = /-->/g, Pe = />/g, D = RegExp(`>|${le}(?:([^\\s"'>=/]+)(${le}*=${le}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), Ce = /'/g, ke = /"/g, Ie = /^(?:script|style|textarea|title)$/i, st = (s) => (e, ...t) => ({ _$litType$: s, strings: e, values: t }), u = st(1), z = Symbol.for("lit-noChange"), p = Symbol.for("lit-nothing"), Te = /* @__PURE__ */ new WeakMap(), U = O.createTreeWalker(O, 129);
-function je(s, e) {
-  if (!me(s) || !s.hasOwnProperty("raw")) throw Error("invalid template strings array");
+const q = globalThis, Ee = (s) => s, ee = q.trustedTypes, Se = ee ? ee.createPolicy("lit-html", { createHTML: (s) => s }) : void 0, Le = "$lit$", P = `lit$${Math.random().toFixed(9).slice(2)}$`, Ie = "?" + P, st = `<${Ie}>`, R = document, Y = () => R.createComment(""), F = (s) => s === null || typeof s != "object" && typeof s != "function", fe = Array.isArray, it = (s) => fe(s) || typeof (s == null ? void 0 : s[Symbol.iterator]) == "function", he = `[ 	
+\f\r]`, G = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Me = /-->/g, Ce = />/g, k = RegExp(`>|${he}(?:([^\\s"'>=/]+)(${he}*=${he}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), Pe = /'/g, Te = /"/g, je = /^(?:script|style|textarea|title)$/i, ot = (s) => (e, ...t) => ({ _$litType$: s, strings: e, values: t }), u = ot(1), L = Symbol.for("lit-noChange"), d = Symbol.for("lit-nothing"), He = /* @__PURE__ */ new WeakMap(), U = R.createTreeWalker(R, 129);
+function Be(s, e) {
+  if (!fe(s) || !s.hasOwnProperty("raw")) throw Error("invalid template strings array");
   return Se !== void 0 ? Se.createHTML(e) : e;
 }
-const it = (s, e) => {
+const nt = (s, e) => {
   const t = s.length - 1, i = [];
-  let o, r = e === 2 ? "<svg>" : e === 3 ? "<math>" : "", n = B;
+  let o, r = e === 2 ? "<svg>" : e === 3 ? "<math>" : "", n = G;
   for (let l = 0; l < t; l++) {
     const a = s[l];
-    let c, d, h = -1, f = 0;
-    for (; f < a.length && (n.lastIndex = f, d = n.exec(a), d !== null); ) f = n.lastIndex, n === B ? d[1] === "!--" ? n = Me : d[1] !== void 0 ? n = Pe : d[2] !== void 0 ? (Ie.test(d[2]) && (o = RegExp("</" + d[2], "g")), n = D) : d[3] !== void 0 && (n = D) : n === D ? d[0] === ">" ? (n = o ?? B, h = -1) : d[1] === void 0 ? h = -2 : (h = n.lastIndex - d[2].length, c = d[1], n = d[3] === void 0 ? D : d[3] === '"' ? ke : Ce) : n === ke || n === Ce ? n = D : n === Me || n === Pe ? n = B : (n = D, o = void 0);
-    const _ = n === D && s[l + 1].startsWith("/>") ? " " : "";
-    r += n === B ? a + et : h >= 0 ? (i.push(c), a.slice(0, h) + ze + a.slice(h) + C + _) : a + C + (h === -2 ? l : _);
+    let c, p, h = -1, g = 0;
+    for (; g < a.length && (n.lastIndex = g, p = n.exec(a), p !== null); ) g = n.lastIndex, n === G ? p[1] === "!--" ? n = Me : p[1] !== void 0 ? n = Ce : p[2] !== void 0 ? (je.test(p[2]) && (o = RegExp("</" + p[2], "g")), n = k) : p[3] !== void 0 && (n = k) : n === k ? p[0] === ">" ? (n = o ?? G, h = -1) : p[1] === void 0 ? h = -2 : (h = n.lastIndex - p[2].length, c = p[1], n = p[3] === void 0 ? k : p[3] === '"' ? Te : Pe) : n === Te || n === Pe ? n = k : n === Me || n === Ce ? n = G : (n = k, o = void 0);
+    const f = n === k && s[l + 1].startsWith("/>") ? " " : "";
+    r += n === G ? a + st : h >= 0 ? (i.push(c), a.slice(0, h) + Le + a.slice(h) + P + f) : a + P + (h === -2 ? l : f);
   }
-  return [je(s, r + (s[t] || "<?>") + (e === 2 ? "</svg>" : e === 3 ? "</math>" : "")), i];
+  return [Be(s, r + (s[t] || "<?>") + (e === 2 ? "</svg>" : e === 3 ? "</math>" : "")), i];
 };
-class Y {
+class W {
   constructor({ strings: e, _$litType$: t }, i) {
     let o;
     this.parts = [];
     let r = 0, n = 0;
-    const l = e.length - 1, a = this.parts, [c, d] = it(e, t);
-    if (this.el = Y.createElement(c, i), U.currentNode = this.el.content, t === 2 || t === 3) {
+    const l = e.length - 1, a = this.parts, [c, p] = nt(e, t);
+    if (this.el = W.createElement(c, i), U.currentNode = this.el.content, t === 2 || t === 3) {
       const h = this.el.content.firstChild;
       h.replaceWith(...h.childNodes);
     }
     for (; (o = U.nextNode()) !== null && a.length < l; ) {
       if (o.nodeType === 1) {
-        if (o.hasAttributes()) for (const h of o.getAttributeNames()) if (h.endsWith(ze)) {
-          const f = d[n++], _ = o.getAttribute(h).split(C), x = /([.?@])?(.*)/.exec(f);
-          a.push({ type: 1, index: r, name: x[2], strings: _, ctor: x[1] === "." ? nt : x[1] === "?" ? rt : x[1] === "@" ? at : ee }), o.removeAttribute(h);
-        } else h.startsWith(C) && (a.push({ type: 6, index: r }), o.removeAttribute(h));
-        if (Ie.test(o.tagName)) {
-          const h = o.textContent.split(C), f = h.length - 1;
-          if (f > 0) {
-            o.textContent = Q ? Q.emptyScript : "";
-            for (let _ = 0; _ < f; _++) o.append(h[_], q()), U.nextNode(), a.push({ type: 2, index: ++r });
-            o.append(h[f], q());
+        if (o.hasAttributes()) for (const h of o.getAttributeNames()) if (h.endsWith(Le)) {
+          const g = p[n++], f = o.getAttribute(h).split(P), x = /([.?@])?(.*)/.exec(g);
+          a.push({ type: 1, index: r, name: x[2], strings: f, ctor: x[1] === "." ? at : x[1] === "?" ? lt : x[1] === "@" ? ht : te }), o.removeAttribute(h);
+        } else h.startsWith(P) && (a.push({ type: 6, index: r }), o.removeAttribute(h));
+        if (je.test(o.tagName)) {
+          const h = o.textContent.split(P), g = h.length - 1;
+          if (g > 0) {
+            o.textContent = ee ? ee.emptyScript : "";
+            for (let f = 0; f < g; f++) o.append(h[f], Y()), U.nextNode(), a.push({ type: 2, index: ++r });
+            o.append(h[g], Y());
           }
         }
-      } else if (o.nodeType === 8) if (o.data === Le) a.push({ type: 2, index: r });
+      } else if (o.nodeType === 8) if (o.data === Ie) a.push({ type: 2, index: r });
       else {
         let h = -1;
-        for (; (h = o.data.indexOf(C, h + 1)) !== -1; ) a.push({ type: 7, index: r }), h += C.length - 1;
+        for (; (h = o.data.indexOf(P, h + 1)) !== -1; ) a.push({ type: 7, index: r }), h += P.length - 1;
       }
       r++;
     }
   }
   static createElement(e, t) {
-    const i = O.createElement("template");
+    const i = R.createElement("template");
     return i.innerHTML = e, i;
   }
 }
-function L(s, e, t = s, i) {
+function I(s, e, t = s, i) {
   var n, l;
-  if (e === z) return e;
+  if (e === L) return e;
   let o = i !== void 0 ? (n = t._$Co) == null ? void 0 : n[i] : t._$Cl;
   const r = F(e) ? void 0 : e._$litDirective$;
-  return (o == null ? void 0 : o.constructor) !== r && ((l = o == null ? void 0 : o._$AO) == null || l.call(o, !1), r === void 0 ? o = void 0 : (o = new r(s), o._$AT(s, t, i)), i !== void 0 ? (t._$Co ?? (t._$Co = []))[i] = o : t._$Cl = o), o !== void 0 && (e = L(s, o._$AS(s, e.values), o, i)), e;
+  return (o == null ? void 0 : o.constructor) !== r && ((l = o == null ? void 0 : o._$AO) == null || l.call(o, !1), r === void 0 ? o = void 0 : (o = new r(s), o._$AT(s, t, i)), i !== void 0 ? (t._$Co ?? (t._$Co = []))[i] = o : t._$Cl = o), o !== void 0 && (e = I(s, o._$AS(s, e.values), o, i)), e;
 }
-class ot {
+class rt {
   constructor(e, t) {
     this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
   }
@@ -358,30 +358,30 @@ class ot {
     return this._$AM._$AU;
   }
   u(e) {
-    const { el: { content: t }, parts: i } = this._$AD, o = ((e == null ? void 0 : e.creationScope) ?? O).importNode(t, !0);
+    const { el: { content: t }, parts: i } = this._$AD, o = ((e == null ? void 0 : e.creationScope) ?? R).importNode(t, !0);
     U.currentNode = o;
     let r = U.nextNode(), n = 0, l = 0, a = i[0];
     for (; a !== void 0; ) {
       if (n === a.index) {
         let c;
-        a.type === 2 ? c = new W(r, r.nextSibling, this, e) : a.type === 1 ? c = new a.ctor(r, a.name, a.strings, this, e) : a.type === 6 && (c = new lt(r, this, e)), this._$AV.push(c), a = i[++l];
+        a.type === 2 ? c = new Z(r, r.nextSibling, this, e) : a.type === 1 ? c = new a.ctor(r, a.name, a.strings, this, e) : a.type === 6 && (c = new ct(r, this, e)), this._$AV.push(c), a = i[++l];
       }
       n !== (a == null ? void 0 : a.index) && (r = U.nextNode(), n++);
     }
-    return U.currentNode = O, o;
+    return U.currentNode = R, o;
   }
   p(e) {
     let t = 0;
     for (const i of this._$AV) i !== void 0 && (i.strings !== void 0 ? (i._$AI(e, i, t), t += i.strings.length - 2) : i._$AI(e[t])), t++;
   }
 }
-class W {
+class Z {
   get _$AU() {
     var e;
     return ((e = this._$AM) == null ? void 0 : e._$AU) ?? this._$Cv;
   }
   constructor(e, t, i, o) {
-    this.type = 2, this._$AH = p, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = i, this.options = o, this._$Cv = (o == null ? void 0 : o.isConnected) ?? !0;
+    this.type = 2, this._$AH = d, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = i, this.options = o, this._$Cv = (o == null ? void 0 : o.isConnected) ?? !0;
   }
   get parentNode() {
     let e = this._$AA.parentNode;
@@ -395,7 +395,7 @@ class W {
     return this._$AB;
   }
   _$AI(e, t = this) {
-    e = L(this, e, t), F(e) ? e === p || e == null || e === "" ? (this._$AH !== p && this._$AR(), this._$AH = p) : e !== this._$AH && e !== z && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : tt(e) ? this.k(e) : this._(e);
+    e = I(this, e, t), F(e) ? e === d || e == null || e === "" ? (this._$AH !== d && this._$AR(), this._$AH = d) : e !== this._$AH && e !== L && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : it(e) ? this.k(e) : this._(e);
   }
   O(e) {
     return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -404,26 +404,26 @@ class W {
     this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
   }
   _(e) {
-    this._$AH !== p && F(this._$AH) ? this._$AA.nextSibling.data = e : this.T(O.createTextNode(e)), this._$AH = e;
+    this._$AH !== d && F(this._$AH) ? this._$AA.nextSibling.data = e : this.T(R.createTextNode(e)), this._$AH = e;
   }
   $(e) {
     var r;
-    const { values: t, _$litType$: i } = e, o = typeof i == "number" ? this._$AC(e) : (i.el === void 0 && (i.el = Y.createElement(je(i.h, i.h[0]), this.options)), i);
+    const { values: t, _$litType$: i } = e, o = typeof i == "number" ? this._$AC(e) : (i.el === void 0 && (i.el = W.createElement(Be(i.h, i.h[0]), this.options)), i);
     if (((r = this._$AH) == null ? void 0 : r._$AD) === o) this._$AH.p(t);
     else {
-      const n = new ot(o, this), l = n.u(this.options);
+      const n = new rt(o, this), l = n.u(this.options);
       n.p(t), this.T(l), this._$AH = n;
     }
   }
   _$AC(e) {
-    let t = Te.get(e.strings);
-    return t === void 0 && Te.set(e.strings, t = new Y(e)), t;
+    let t = He.get(e.strings);
+    return t === void 0 && He.set(e.strings, t = new W(e)), t;
   }
   k(e) {
-    me(this._$AH) || (this._$AH = [], this._$AR());
+    fe(this._$AH) || (this._$AH = [], this._$AR());
     const t = this._$AH;
     let i, o = 0;
-    for (const r of e) o === t.length ? t.push(i = new W(this.O(q()), this.O(q()), this, this.options)) : i = t[o], i._$AI(r), o++;
+    for (const r of e) o === t.length ? t.push(i = new Z(this.O(Y()), this.O(Y()), this, this.options)) : i = t[o], i._$AI(r), o++;
     o < t.length && (this._$AR(i && i._$AB.nextSibling, o), t.length = o);
   }
   _$AR(e = this._$AA.nextSibling, t) {
@@ -438,7 +438,7 @@ class W {
     this._$AM === void 0 && (this._$Cv = e, (t = this._$AP) == null || t.call(this, e));
   }
 }
-class ee {
+class te {
   get tagName() {
     return this.element.tagName;
   }
@@ -446,46 +446,46 @@ class ee {
     return this._$AM._$AU;
   }
   constructor(e, t, i, o, r) {
-    this.type = 1, this._$AH = p, this._$AN = void 0, this.element = e, this.name = t, this._$AM = o, this.options = r, i.length > 2 || i[0] !== "" || i[1] !== "" ? (this._$AH = Array(i.length - 1).fill(new String()), this.strings = i) : this._$AH = p;
+    this.type = 1, this._$AH = d, this._$AN = void 0, this.element = e, this.name = t, this._$AM = o, this.options = r, i.length > 2 || i[0] !== "" || i[1] !== "" ? (this._$AH = Array(i.length - 1).fill(new String()), this.strings = i) : this._$AH = d;
   }
   _$AI(e, t = this, i, o) {
     const r = this.strings;
     let n = !1;
-    if (r === void 0) e = L(this, e, t, 0), n = !F(e) || e !== this._$AH && e !== z, n && (this._$AH = e);
+    if (r === void 0) e = I(this, e, t, 0), n = !F(e) || e !== this._$AH && e !== L, n && (this._$AH = e);
     else {
       const l = e;
       let a, c;
-      for (e = r[0], a = 0; a < r.length - 1; a++) c = L(this, l[i + a], t, a), c === z && (c = this._$AH[a]), n || (n = !F(c) || c !== this._$AH[a]), c === p ? e = p : e !== p && (e += (c ?? "") + r[a + 1]), this._$AH[a] = c;
+      for (e = r[0], a = 0; a < r.length - 1; a++) c = I(this, l[i + a], t, a), c === L && (c = this._$AH[a]), n || (n = !F(c) || c !== this._$AH[a]), c === d ? e = d : e !== d && (e += (c ?? "") + r[a + 1]), this._$AH[a] = c;
     }
     n && !o && this.j(e);
   }
   j(e) {
-    e === p ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+    e === d ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
   }
 }
-class nt extends ee {
+class at extends te {
   constructor() {
     super(...arguments), this.type = 3;
   }
   j(e) {
-    this.element[this.name] = e === p ? void 0 : e;
+    this.element[this.name] = e === d ? void 0 : e;
   }
 }
-class rt extends ee {
+class lt extends te {
   constructor() {
     super(...arguments), this.type = 4;
   }
   j(e) {
-    this.element.toggleAttribute(this.name, !!e && e !== p);
+    this.element.toggleAttribute(this.name, !!e && e !== d);
   }
 }
-class at extends ee {
+class ht extends te {
   constructor(e, t, i, o, r) {
     super(e, t, i, o, r), this.type = 5;
   }
   _$AI(e, t = this) {
-    if ((e = L(this, e, t, 0) ?? p) === z) return;
-    const i = this._$AH, o = e === p && i !== p || e.capture !== i.capture || e.once !== i.once || e.passive !== i.passive, r = e !== p && (i === p || o);
+    if ((e = I(this, e, t, 0) ?? d) === L) return;
+    const i = this._$AH, o = e === d && i !== d || e.capture !== i.capture || e.once !== i.once || e.passive !== i.passive, r = e !== d && (i === d || o);
     o && this.element.removeEventListener(this.name, this, i), r && this.element.addEventListener(this.name, this, e), this._$AH = e;
   }
   handleEvent(e) {
@@ -493,7 +493,7 @@ class at extends ee {
     typeof this._$AH == "function" ? this._$AH.call(((t = this.options) == null ? void 0 : t.host) ?? this.element, e) : this._$AH.handleEvent(e);
   }
 }
-class lt {
+class ct {
   constructor(e, t, i) {
     this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = i;
   }
@@ -501,17 +501,17 @@ class lt {
     return this._$AM._$AU;
   }
   _$AI(e) {
-    L(this, e);
+    I(this, e);
   }
 }
-const he = V.litHtmlPolyfillSupport;
-he == null || he(Y, W), (V.litHtmlVersions ?? (V.litHtmlVersions = [])).push("3.3.3");
-const ht = (s, e, t) => {
+const ce = q.litHtmlPolyfillSupport;
+ce == null || ce(W, Z), (q.litHtmlVersions ?? (q.litHtmlVersions = [])).push("3.3.3");
+const dt = (s, e, t) => {
   const i = (t == null ? void 0 : t.renderBefore) ?? e;
   let o = i._$litPart$;
   if (o === void 0) {
     const r = (t == null ? void 0 : t.renderBefore) ?? null;
-    i._$litPart$ = o = new W(e.insertBefore(q(), r), r, void 0, t ?? {});
+    i._$litPart$ = o = new Z(e.insertBefore(Y(), r), r, void 0, t ?? {});
   }
   return o._$AI(s), o;
 };
@@ -520,8 +520,8 @@ const ht = (s, e, t) => {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const H = globalThis;
-class N extends R {
+const O = globalThis;
+class z extends N {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -532,7 +532,7 @@ class N extends R {
   }
   update(e) {
     const t = this.render();
-    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = ht(t, this.renderRoot, this.renderOptions);
+    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = dt(t, this.renderRoot, this.renderOptions);
   }
   connectedCallback() {
     var e;
@@ -543,20 +543,20 @@ class N extends R {
     super.disconnectedCallback(), (e = this._$Do) == null || e.setConnected(!1);
   }
   render() {
-    return z;
+    return L;
   }
 }
-var Oe;
-N._$litElement$ = !0, N.finalized = !0, (Oe = H.litElementHydrateSupport) == null || Oe.call(H, { LitElement: N });
-const ce = H.litElementPolyfillSupport;
-ce == null || ce({ LitElement: N });
-(H.litElementVersions ?? (H.litElementVersions = [])).push("4.2.2");
+var Re;
+z._$litElement$ = !0, z.finalized = !0, (Re = O.litElementHydrateSupport) == null || Re.call(O, { LitElement: z });
+const de = O.litElementPolyfillSupport;
+de == null || de({ LitElement: z });
+(O.litElementVersions ?? (O.litElementVersions = [])).push("4.2.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Be = (s) => (e, t) => {
+const Ge = (s) => (e, t) => {
   t !== void 0 ? t.addInitializer(() => {
     customElements.define(s, e);
   }) : customElements.define(s, e);
@@ -566,7 +566,7 @@ const Be = (s) => (e, t) => {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ct = { attribute: !0, type: String, converter: K, reflect: !1, hasChanged: ue }, dt = (s = ct, e, t) => {
+const pt = { attribute: !0, type: String, converter: Q, reflect: !1, hasChanged: me }, ut = (s = pt, e, t) => {
   const { kind: i, metadata: o } = t;
   let r = globalThis.litPropertyMetadata.get(o);
   if (r === void 0 && globalThis.litPropertyMetadata.set(o, r = /* @__PURE__ */ new Map()), i === "setter" && ((s = Object.create(s)).wrapped = !0), r.set(t.name, s), i === "accessor") {
@@ -587,8 +587,8 @@ const ct = { attribute: !0, type: String, converter: K, reflect: !1, hasChanged:
   }
   throw Error("Unsupported decorator location: " + i);
 };
-function fe(s) {
-  return (e, t) => typeof t == "object" ? dt(s, e, t) : ((i, o, r) => {
+function ge(s) {
+  return (e, t) => typeof t == "object" ? ut(s, e, t) : ((i, o, r) => {
     const n = o.hasOwnProperty(r);
     return o.constructor.createProperty(r, i), n ? Object.getOwnPropertyDescriptor(o, r) : void 0;
   })(s, e, t);
@@ -598,35 +598,36 @@ function fe(s) {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-function Z(s) {
-  return fe({ ...s, state: !0, attribute: !1 });
+function X(s) {
+  return ge({ ...s, state: !0, attribute: !1 });
 }
-var De, Ue;
+var De, ke;
 (function(s) {
   s.language = "language", s.system = "system", s.comma_decimal = "comma_decimal", s.decimal_comma = "decimal_comma", s.space_comma = "space_comma", s.none = "none";
 })(De || (De = {})), function(s) {
   s.language = "language", s.system = "system", s.am_pm = "12", s.twenty_four = "24";
-}(Ue || (Ue = {}));
-var pt = function(s, e, t, i) {
+}(ke || (ke = {}));
+var mt = function(s, e, t, i) {
   i = i || {}, t = t ?? {};
   var o = new Event(e, { bubbles: i.bubbles === void 0 || i.bubbles, cancelable: !!i.cancelable, composed: i.composed === void 0 || i.composed });
   return o.detail = t, s.dispatchEvent(o), o;
-}, ut = Object.defineProperty, mt = Object.getOwnPropertyDescriptor, j = (s, e, t, i) => {
-  for (var o = i > 1 ? void 0 : i ? mt(e, t) : e, r = s.length - 1, n; r >= 0; r--)
+}, ft = Object.defineProperty, gt = Object.getOwnPropertyDescriptor, B = (s, e, t, i) => {
+  for (var o = i > 1 ? void 0 : i ? gt(e, t) : e, r = s.length - 1, n; r >= 0; r--)
     (n = s[r]) && (o = (i ? n(e, t, o) : n(o)) || o);
-  return i && o && ut(e, t, o), o;
+  return i && o && ft(e, t, o), o;
 };
-function He(s) {
+function Ue(s) {
   if (s.length === 0) return 0;
   const e = [...s].sort((i, o) => i - o), t = Math.floor(e.length / 2);
   return e.length % 2 !== 0 ? e[t] : (e[t - 1] + e[t]) / 2;
 }
-function ft(s, e) {
+function _t(s, e) {
   if (s.length === 0) return 0;
   const i = s.map((o) => Math.pow(o - e, 2)).reduce((o, r) => o + r, 0) / s.length;
   return Math.sqrt(i);
 }
-let T = class extends N {
+const Oe = /* @__PURE__ */ new Map(), $t = 45e3;
+let H = class extends z {
   constructor() {
     super(...arguments), this._graphData = [], this._loading = !0, this._hoverPoint = null, this._hoverRafId = null;
   }
@@ -663,7 +664,7 @@ let T = class extends N {
     };
   }
   static async getConfigElement() {
-    return await Promise.resolve().then(() => xt), document.createElement("antigravity-graph-card-editor");
+    return await Promise.resolve().then(() => Et), document.createElement("antigravity-graph-card-editor");
   }
   setConfig(s) {
     if (!s) throw new Error("Invalid configuration");
@@ -734,66 +735,69 @@ let T = class extends N {
       return;
     }
     this._loading = !0;
-    const e = this.config.hours_to_show ?? 24, t = new Date(Date.now() - e * 60 * 60 * 1e3).toISOString();
+    const e = this.config.hours_to_show ?? 24, t = new Date(Date.now() - e * 60 * 60 * 1e3).toISOString(), i = `${s.slice().sort().join(",")}_${e}`;
     try {
-      const o = await this.hass.callApi(
+      const o = Oe.get(i);
+      let r;
+      o && Date.now() - o.timestamp < $t ? r = o.data : (r = await this.hass.callApi(
         "GET",
         `history/period/${t}?filter_entity_id=${s.join(",")}&significant_changes_only=0&minimal_response`
-      ), r = [], n = this.config.points_per_hour ?? 4, l = 3600 * 1e3 / n;
-      s.forEach((a, c) => {
+      ), Oe.set(i, { timestamp: Date.now(), data: r }));
+      const n = [], l = this.config.points_per_hour ?? 4, a = 3600 * 1e3 / l;
+      s.forEach((c, p) => {
         var $e, ve, ye;
-        const d = this.hass.states[a], h = o.find((v) => v.length > 0 && v[0].entity_id === a) || [], f = (($e = this.config.entities) == null ? void 0 : $e[c]) || {}, _ = f.name || this.config.name || ((ve = d == null ? void 0 : d.attributes) == null ? void 0 : ve.friendly_name) || a, x = ((ye = d == null ? void 0 : d.attributes) == null ? void 0 : ye.unit_of_measurement) || "";
-        let E = f.color || (c === 0 ? "var(--primary-color, #03a9f4)" : `hsl(${c * 90 + 30}, 85%, 55%)`);
+        const h = this.hass.states[c], g = r.find(($) => $.length > 0 && $[0].entity_id === c) || [], f = (($e = this.config.entities) == null ? void 0 : $e[p]) || {}, x = f.name || this.config.name || ((ve = h == null ? void 0 : h.attributes) == null ? void 0 : ve.friendly_name) || c, D = ((ye = h == null ? void 0 : h.attributes) == null ? void 0 : ye.unit_of_measurement) || "";
+        let _ = f.color || (p === 0 ? "var(--primary-color, #03a9f4)" : `hsl(${p * 90 + 30}, 85%, 55%)`);
         const m = [];
-        if (h.forEach((v) => {
-          const y = parseFloat(v.state);
+        if (g.forEach(($) => {
+          const y = parseFloat($.state);
           if (!isNaN(y)) {
-            const S = new Date(v.last_updated || v.last_changed).getTime();
+            const S = new Date($.last_updated || $.last_changed).getTime();
             m.push({ x: S, y });
           }
-        }), d && !isNaN(parseFloat(d.state))) {
-          const v = parseFloat(d.state), y = Date.now();
-          (m.length === 0 || m[m.length - 1].x < y - 1e4) && m.push({ x: y, y: v });
+        }), h && !isNaN(parseFloat(h.state))) {
+          const $ = parseFloat(h.state), y = Date.now();
+          (m.length === 0 || m[m.length - 1].x < y - 1e4) && m.push({ x: y, y: $ });
         }
-        const $ = [];
+        const E = [];
         if (m.length > 0) {
-          const v = Date.now() - e * 3600 * 1e3, y = Math.ceil(e * 3600 * 1e3 / l), S = Array.from({ length: y }, () => []);
-          for (let P = 0; P < m.length; P++) {
-            const b = m[P], w = Math.floor((b.x - v) / l);
+          const $ = Date.now() - e * 3600 * 1e3, y = Math.ceil(e * 3600 * 1e3 / a), S = Array.from({ length: y }, () => []);
+          for (let C = 0; C < m.length; C++) {
+            const b = m[C], w = Math.floor((b.x - $) / a);
             w >= 0 && w < y && S[w].push(b.y);
           }
           const M = this.config.aggregate_func || "avg";
-          for (let P = 0; P < y; P++) {
-            const b = S[P];
+          for (let C = 0; C < y; C++) {
+            const b = S[C];
             if (b.length > 0) {
               let w = 0;
-              M === "min" ? w = Math.min(...b) : M === "max" ? w = Math.max(...b) : M === "median" ? w = He(b) : M === "sum" ? w = b.reduce((ne, re) => ne + re, 0) : M === "last" ? w = b[b.length - 1] : M === "first" ? w = b[0] : w = b.reduce((ne, re) => ne + re, 0) / b.length, $.push({ x: v + P * l + l / 2, y: w });
+              M === "min" ? w = Math.min(...b) : M === "max" ? w = Math.max(...b) : M === "median" ? w = Ue(b) : M === "sum" ? w = b.reduce((re, ae) => re + ae, 0) : M === "last" ? w = b[b.length - 1] : M === "first" ? w = b[0] : w = b.reduce((re, ae) => re + ae, 0) / b.length, E.push({ x: $ + C * a + a / 2, y: w });
             }
           }
         }
-        const g = $.map((v) => v.y), _e = g.length ? Math.min(...g) : 0, te = g.length ? Math.max(...g) : 0, se = g.reduce((v, y) => v + y, 0), X = g.length ? se / g.length : 0, ie = He(g), A = ft(g, X), oe = g.length ? g[g.length - 1] : 0, Ge = g.length ? g[0] : 0, Ve = oe - Ge;
+        const v = E.map(($) => $.y), se = v.length ? Math.min(...v) : 0, ie = v.length ? Math.max(...v) : 0, oe = v.reduce(($, y) => $ + y, 0), K = v.length ? oe / v.length : 0, A = Ue(v), Ve = _t(v, K), ne = v.length ? v[v.length - 1] : 0, qe = v.length ? v[0] : 0, Ye = ne - qe;
         if (this.config.color_thresholds && this.config.color_thresholds.length > 0) {
-          const y = [...this.config.color_thresholds].sort((S, M) => M.value - S.value).find((S) => oe >= S.value);
-          y && (E = y.color);
+          const y = [...this.config.color_thresholds].sort((S, M) => M.value - S.value).find((S) => ne >= S.value);
+          y && (_ = y.color);
         }
-        r.push({
-          entityId: a,
-          name: _,
-          unit: x,
-          color: E,
-          points: $,
-          min: Math.round(_e * 10) / 10,
-          max: Math.round(te * 10) / 10,
-          avg: Math.round(X * 10) / 10,
-          median: Math.round(ie * 10) / 10,
-          stddev: Math.round(A * 100) / 100,
-          current: Math.round(oe * 10) / 10,
-          trend: Math.round(Ve * 10) / 10,
+        n.push({
+          entityId: c,
+          name: x,
+          unit: D,
+          color: _,
+          points: E,
+          min: Math.round(se * 10) / 10,
+          max: Math.round(ie * 10) / 10,
+          avg: Math.round(K * 10) / 10,
+          median: Math.round(A * 10) / 10,
+          stddev: Math.round(Ve * 100) / 100,
+          current: Math.round(ne * 10) / 10,
+          trend: Math.round(Ye * 10) / 10,
           yAxis: f.y_axis || "left"
         });
-      }), this._graphData = r;
-    } catch (i) {
-      console.error("Failed to fetch Home Assistant history data:", i);
+      }), this._graphData = n;
+    } catch (o) {
+      console.error("Failed to fetch Home Assistant history data:", o);
     } finally {
       this._loading = !1;
     }
@@ -804,8 +808,8 @@ let T = class extends N {
     const e = (this.config.smoothing_factor ?? 0.5) / 3;
     let t = `M ${s[0].x},${s[0].y}`;
     for (let i = 0; i < s.length - 1; i++) {
-      const o = s[i === 0 ? i : i - 1], r = s[i], n = s[i + 1], l = s[i + 2 < s.length ? i + 2 : i + 1], a = r.x + (n.x - o.x) * e, c = r.y + (n.y - o.y) * e, d = n.x - (l.x - r.x) * e, h = n.y - (l.y - r.y) * e;
-      t += ` C ${a},${c} ${d},${h} ${n.x},${n.y}`;
+      const o = s[i === 0 ? i : i - 1], r = s[i], n = s[i + 1], l = s[i + 2 < s.length ? i + 2 : i + 1], a = r.x + (n.x - o.x) * e, c = r.y + (n.y - o.y) * e, p = n.x - (l.x - r.x) * e, h = n.y - (l.y - r.y) * e;
+      t += ` C ${a},${c} ${p},${h} ${n.x},${n.y}`;
     }
     return t;
   }
@@ -814,28 +818,28 @@ let T = class extends N {
     const n = s.currentTarget.getBoundingClientRect(), l = s.clientX - n.left;
     this._hoverRafId !== null && cancelAnimationFrame(this._hoverRafId), this._hoverRafId = requestAnimationFrame(() => {
       this._hoverRafId = null;
-      const a = Math.max(0, Math.min(1, l / e)), c = i + a * (o - i), d = this._graphData[0];
-      if (!d || d.points.length === 0) return;
-      const h = d.points;
-      let f = 0, _ = h.length - 1;
-      for (; f <= _; ) {
-        const A = Math.floor((f + _) / 2);
-        if (h[A].x < c) f = A + 1;
-        else if (h[A].x > c) _ = A - 1;
+      const a = Math.max(0, Math.min(1, l / e)), c = i + a * (o - i), p = this._graphData[0];
+      if (!p || p.points.length === 0) return;
+      const h = p.points;
+      let g = 0, f = h.length - 1;
+      for (; g <= f; ) {
+        const A = Math.floor((g + f) / 2);
+        if (h[A].x < c) g = A + 1;
+        else if (h[A].x > c) f = A - 1;
         else {
-          f = A;
+          g = A;
           break;
         }
       }
-      const x = Math.max(0, Math.min(h.length - 1, f)), E = h[x], m = x > 0 ? h[x - 1] : E, $ = Math.abs(E.x - c) < Math.abs(m.x - c) ? E : m, g = this.config.y_min !== void 0 ? this.config.y_min : Math.min(...h.map((A) => A.y)), te = (this.config.y_max !== void 0 ? this.config.y_max : Math.max(...h.map((A) => A.y))) - g || 1, se = ($.x - i) / (o - i || 1) * e, X = t - ($.y - g) / te * t, ie = new Date($.x).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const x = Math.max(0, Math.min(h.length - 1, g)), D = h[x], _ = x > 0 ? h[x - 1] : D, m = Math.abs(D.x - c) < Math.abs(_.x - c) ? D : _, E = this.config.y_min !== void 0 ? this.config.y_min : Math.min(...h.map((A) => A.y)), se = (this.config.y_max !== void 0 ? this.config.y_max : Math.max(...h.map((A) => A.y))) - E || 1, ie = (m.x - i) / (o - i || 1) * e, oe = t - (m.y - E) / se * t, K = new Date(m.x).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       this._hoverPoint = {
-        x: se,
-        y: X,
-        val: Math.round($.y * 100) / 100,
-        time: ie,
-        name: d.name,
-        unit: d.unit,
-        color: d.color
+        x: ie,
+        y: oe,
+        val: Math.round(m.y * 100) / 100,
+        time: K,
+        name: p.name,
+        unit: p.unit,
+        color: p.color
       };
     });
   }
@@ -859,20 +863,20 @@ let T = class extends N {
                 <div class="icon-box" style="color: ${this.config.icon_color || "var(--primary-color)"}">
                   <ha-icon .icon=${this.config.icon || ((l = e == null ? void 0 : e.attributes) == null ? void 0 : l.icon) || "mdi:chart-bell-curve-cumulative"}></ha-icon>
                 </div>
-              ` : p}
+              ` : d}
               ${this.config.show_name !== !1 ? u`
                 <div class="title-box">
                   <span class="card-title">${this.config.name || ((a = e == null ? void 0 : e.attributes) == null ? void 0 : a.friendly_name) || "Metric History"}</span>
                   ${this.config.show_state !== !1 && e ? u`
                     <span class="card-state">${e.state} ${e.attributes.unit_of_measurement || ""}</span>
-                  ` : p}
+                  ` : d}
                 </div>
-              ` : p}
+              ` : d}
             </div>
           </div>
-        ` : p}
+        ` : d}
 
-        ${this._graphData.length > 0 ? this._renderMetricsBadges(this._graphData[0]) : p}
+        ${this._graphData.length > 0 ? this._renderMetricsBadges(this._graphData[0]) : d}
 
         <div class="graph-viewport">
           ${this._loading ? u`<div class="loading-spinner">Loading history...</div>` : this._renderSvgGraph()}
@@ -888,7 +892,7 @@ let T = class extends N {
               </div>
             `)}
           </div>
-        ` : p}
+        ` : d}
       </ha-card>
     `;
   }
@@ -901,37 +905,37 @@ let T = class extends N {
             <span class="metric-label">Trend</span>
             <span class="metric-value">${e} ${Math.abs(s.trend)} ${s.unit}</span>
           </div>
-        ` : p}
+        ` : d}
         ${this.config.show_min !== !1 ? u`
           <div class="metric-chip">
             <span class="metric-label">Min</span>
             <span class="metric-value">${s.min} ${s.unit}</span>
           </div>
-        ` : p}
+        ` : d}
         ${this.config.show_avg !== !1 ? u`
           <div class="metric-chip">
             <span class="metric-label">Avg</span>
             <span class="metric-value">${s.avg} ${s.unit}</span>
           </div>
-        ` : p}
+        ` : d}
         ${this.config.show_median !== !1 ? u`
           <div class="metric-chip">
             <span class="metric-label">Median</span>
             <span class="metric-value">${s.median} ${s.unit}</span>
           </div>
-        ` : p}
+        ` : d}
         ${this.config.show_stddev === !0 ? u`
           <div class="metric-chip">
             <span class="metric-label">StdDev</span>
             <span class="metric-value">±${s.stddev}</span>
           </div>
-        ` : p}
+        ` : d}
         ${this.config.show_max !== !1 ? u`
           <div class="metric-chip">
             <span class="metric-label">Max</span>
             <span class="metric-value">${s.max} ${s.unit}</span>
           </div>
-        ` : p}
+        ` : d}
       </div>
     `;
   }
@@ -958,39 +962,39 @@ let T = class extends N {
           <line x1="0" y1="${s * 0.25}" x2="${e}" y2="${s * 0.25}" class="grid-line" />
           <line x1="0" y1="${s * 0.5}" x2="${e}" y2="${s * 0.5}" class="grid-line" />
           <line x1="0" y1="${s * 0.75}" x2="${e}" y2="${s * 0.75}" class="grid-line" />
-        ` : p}
+        ` : d}
 
         ${this._graphData.map((n, l) => {
-      if (n.points.length < 2) return p;
-      const a = this.config.y_min !== void 0 ? this.config.y_min : Math.min(...n.points.map((m) => m.y)), d = (this.config.y_max !== void 0 ? this.config.y_max : Math.max(...n.points.map((m) => m.y))) - a || 1, h = n.points.map((m) => ({
-        x: (m.x - i) / d ? (m.x - i) / r * e : 0,
-        y: s - (m.y - a) / d * s
-      })), f = this.config.curve_mode || "smooth";
-      let _ = "";
-      f === "smooth" ? _ = this._getBezierPath(h) : f === "stepped" ? _ = h.reduce((m, $, g) => g === 0 ? `M ${$.x},${$.y}` : `${m} H ${$.x} V ${$.y}`, "") : _ = h.reduce((m, $, g) => g === 0 ? `M ${$.x},${$.y}` : `${m} L ${$.x},${$.y}`, "");
-      const x = `${_} L ${h[h.length - 1].x},${s} L ${h[0].x},${s} Z`, E = this.config.line_width ?? 3;
+      if (n.points.length < 2) return d;
+      const a = this.config.y_min !== void 0 ? this.config.y_min : Math.min(...n.points.map((_) => _.y)), p = (this.config.y_max !== void 0 ? this.config.y_max : Math.max(...n.points.map((_) => _.y))) - a || 1, h = n.points.map((_) => ({
+        x: (_.x - i) / p ? (_.x - i) / r * e : 0,
+        y: s - (_.y - a) / p * s
+      })), g = this.config.curve_mode || "smooth";
+      let f = "";
+      g === "smooth" ? f = this._getBezierPath(h) : g === "stepped" ? f = h.reduce((_, m, E) => E === 0 ? `M ${m.x},${m.y}` : `${_} H ${m.x} V ${m.y}`, "") : f = h.reduce((_, m, E) => E === 0 ? `M ${m.x},${m.y}` : `${_} L ${m.x},${m.y}`, "");
+      const x = `${f} L ${h[h.length - 1].x},${s} L ${h[0].x},${s} Z`, D = this.config.line_width ?? 3;
       return u`
             ${this.config.show_fill !== !1 ? u`
               <path d="${x}" fill="url(#grad-${l})" />
-            ` : p}
+            ` : d}
             
-            <path d="${_}" 
+            <path d="${f}" 
                   fill="none" 
                   stroke="${n.color}" 
-                  stroke-width="${E}" 
+                  stroke-width="${D}" 
                   stroke-linecap="round" 
                   stroke-linejoin="round" />
 
-            ${this.config.show_points ? h.map((m) => u`
-              <circle cx="${m.x}" cy="${m.y}" r="${this.config.point_size ?? 4}" fill="${n.color}" stroke="#ffffff" stroke-width="1.5" />
-            `) : p}
+            ${this.config.show_points ? h.map((_) => u`
+              <circle cx="${_.x}" cy="${_.y}" r="${this.config.point_size ?? 4}" fill="${n.color}" stroke="#ffffff" stroke-width="1.5" />
+            `) : d}
           `;
     })}
 
         ${this._hoverPoint ? u`
           <line x1="${this._hoverPoint.x}" y1="0" x2="${this._hoverPoint.x}" y2="${s}" class="hover-guide-line" />
           <circle cx="${this._hoverPoint.x}" cy="${this._hoverPoint.y}" r="6" fill="${this._hoverPoint.color}" stroke="#ffffff" stroke-width="2" />
-        ` : p}
+        ` : d}
       </svg>
 
       ${this._hoverPoint ? u`
@@ -998,11 +1002,11 @@ let T = class extends N {
           <span class="tooltip-val" style="color: ${this._hoverPoint.color}">${this._hoverPoint.val} ${this._hoverPoint.unit}</span>
           <span class="tooltip-time">${this._hoverPoint.time}</span>
         </div>
-      ` : p}
+      ` : d}
     `;
   }
 };
-T.styles = Ne`
+H.styles = ze`
     :host {
       display: block;
       user-select: none;
@@ -1204,24 +1208,24 @@ T.styles = Ne`
       opacity: 0.6;
     }
   `;
-j([
-  fe({ attribute: !1 })
-], T.prototype, "hass", 2);
-j([
-  Z()
-], T.prototype, "config", 2);
-j([
-  Z()
-], T.prototype, "_graphData", 2);
-j([
-  Z()
-], T.prototype, "_loading", 2);
-j([
-  Z()
-], T.prototype, "_hoverPoint", 2);
-T = j([
-  Be("antigravity-graph-card")
-], T);
+B([
+  ge({ attribute: !1 })
+], H.prototype, "hass", 2);
+B([
+  X()
+], H.prototype, "config", 2);
+B([
+  X()
+], H.prototype, "_graphData", 2);
+B([
+  X()
+], H.prototype, "_loading", 2);
+B([
+  X()
+], H.prototype, "_hoverPoint", 2);
+H = B([
+  Ge("antigravity-graph-card")
+], H);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "antigravity-graph-card",
@@ -1230,12 +1234,12 @@ window.customCards.push({
   preview: !0,
   documentationURL: "https://github.com/home-assistant"
 });
-var gt = Object.defineProperty, _t = Object.getOwnPropertyDescriptor, ge = (s, e, t, i) => {
-  for (var o = i > 1 ? void 0 : i ? _t(e, t) : e, r = s.length - 1, n; r >= 0; r--)
+var vt = Object.defineProperty, yt = Object.getOwnPropertyDescriptor, _e = (s, e, t, i) => {
+  for (var o = i > 1 ? void 0 : i ? yt(e, t) : e, r = s.length - 1, n; r >= 0; r--)
     (n = s[r]) && (o = (i ? n(e, t, o) : n(o)) || o);
-  return i && o && gt(e, t, o), o;
+  return i && o && vt(e, t, o), o;
 };
-const $t = [
+const bt = [
   { name: "entity", selector: { entity: { domain: "sensor" } } },
   { name: "name", selector: { text: {} } },
   { name: "icon", selector: { icon: {} } },
@@ -1250,7 +1254,7 @@ const $t = [
     { value: "last", label: "Last Value" },
     { value: "first", label: "First Value" }
   ] } } }
-], vt = [
+], xt = [
   { name: "curve_mode", selector: { select: { options: [
     { value: "smooth", label: "Bezier Smooth Spline Curve" },
     { value: "straight", label: "Straight Point-to-Point Lines" },
@@ -1267,7 +1271,7 @@ const $t = [
   { name: "show_bg_gradient", selector: { boolean: {} } },
   { name: "animate_on_load", selector: { boolean: {} } },
   { name: "auto_scale_bounds", selector: { boolean: {} } }
-], yt = [
+], wt = [
   { name: "show_header", selector: { boolean: {} } },
   { name: "show_icon", selector: { boolean: {} } },
   { name: "show_name", selector: { boolean: {} } },
@@ -1283,7 +1287,7 @@ const $t = [
   { name: "show_max", selector: { boolean: {} } },
   { name: "show_tooltip", selector: { boolean: {} } },
   { name: "haptic_feedback", selector: { boolean: {} } }
-], bt = [
+], At = [
   { name: "theme_preset", selector: { select: { options: [
     { value: "default", label: "Default Card Theme" },
     { value: "glassmorphism", label: "Frosted Glassmorphism" },
@@ -1294,7 +1298,7 @@ const $t = [
   { name: "card_padding_vertical", selector: { number: { min: 0, max: 60, mode: "slider" } } },
   { name: "card_padding_horizontal", selector: { number: { min: 0, max: 80, mode: "slider" } } }
 ];
-let I = class extends N {
+let j = class extends z {
   setConfig(s) {
     this._config = s;
   }
@@ -1304,7 +1308,7 @@ let I = class extends N {
     e.configValue ? this._config = {
       ...this._config,
       [e.configValue]: e.checked !== void 0 ? e.checked : e.value
-    } : this._config = s.detail.value, pt(this, "config-changed", { config: this._config });
+    } : this._config = s.detail.value, mt(this, "config-changed", { config: this._config });
   }
   render() {
     return !this.hass || !this._config ? u`` : u`
@@ -1313,7 +1317,7 @@ let I = class extends N {
           <ha-form
             .hass=${this.hass}
             .data=${this._config}
-            .schema=${$t}
+            .schema=${bt}
             .computeLabel=${(s) => s.name.replace(/_/g, " ").toUpperCase()}
             @value-changed=${this._valueChanged}
           ></ha-form>
@@ -1323,7 +1327,7 @@ let I = class extends N {
           <ha-form
             .hass=${this.hass}
             .data=${this._config}
-            .schema=${vt}
+            .schema=${xt}
             .computeLabel=${(s) => s.name.replace(/_/g, " ").toUpperCase()}
             @value-changed=${this._valueChanged}
           ></ha-form>
@@ -1333,7 +1337,7 @@ let I = class extends N {
           <ha-form
             .hass=${this.hass}
             .data=${this._config}
-            .schema=${yt}
+            .schema=${wt}
             .computeLabel=${(s) => s.name.replace(/_/g, " ").toUpperCase()}
             @value-changed=${this._valueChanged}
           ></ha-form>
@@ -1343,7 +1347,7 @@ let I = class extends N {
           <ha-form
             .hass=${this.hass}
             .data=${this._config}
-            .schema=${bt}
+            .schema=${At}
             .computeLabel=${(s) => s.name.replace(/_/g, " ").toUpperCase()}
             @value-changed=${this._valueChanged}
           ></ha-form>
@@ -1352,7 +1356,7 @@ let I = class extends N {
     `;
   }
 };
-I.styles = Ne`
+j.styles = ze`
     .card-config {
       display: flex;
       flex-direction: column;
@@ -1363,21 +1367,21 @@ I.styles = Ne`
       border-radius: 8px;
     }
   `;
-ge([
-  fe({ attribute: !1 })
-], I.prototype, "hass", 2);
-ge([
-  Z()
-], I.prototype, "_config", 2);
-I = ge([
-  Be("antigravity-graph-card-editor")
-], I);
-const xt = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+_e([
+  ge({ attribute: !1 })
+], j.prototype, "hass", 2);
+_e([
+  X()
+], j.prototype, "_config", 2);
+j = _e([
+  Ge("antigravity-graph-card-editor")
+], j);
+const Et = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get AntigravityGraphCardEditor() {
-    return I;
+    return j;
   }
 }, Symbol.toStringTag, { value: "Module" }));
 export {
-  T as AntigravityGraphCard
+  H as AntigravityGraphCard
 };

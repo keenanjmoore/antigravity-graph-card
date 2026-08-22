@@ -49,6 +49,13 @@ function calcStdDev(values: number[], mean: number): number {
   return Math.sqrt(avgSquareDiff);
 }
 
+interface CachedHistory {
+  timestamp: number;
+  data: any[][];
+}
+const HISTORY_CACHE = new Map<string, CachedHistory>();
+const HISTORY_CACHE_TTL_MS = 45000;
+
 @customElement('antigravity-graph-card')
 export class AntigravityGraphCard extends LitElement {
   @property({ attribute: false }) public hass!: HomeAssistant;
@@ -180,14 +187,22 @@ export class AntigravityGraphCard extends LitElement {
     this._loading = true;
     const hours = this.config.hours_to_show ?? 24;
     const startTime = new Date(Date.now() - hours * 60 * 60 * 1000).toISOString();
+    const cacheKey = `${entities.slice().sort().join(',')}_${hours}`;
 
     try {
-      const historyPromise = this.hass.callApi<any[][]>(
-        'GET',
-        `history/period/${startTime}?filter_entity_id=${entities.join(',')}&significant_changes_only=0&minimal_response`
-      );
+      const cached = HISTORY_CACHE.get(cacheKey);
+      let historyData: any[][];
 
-      const historyData = await historyPromise;
+      if (cached && Date.now() - cached.timestamp < HISTORY_CACHE_TTL_MS) {
+        historyData = cached.data;
+      } else {
+        historyData = await this.hass.callApi<any[][]>(
+          'GET',
+          `history/period/${startTime}?filter_entity_id=${entities.join(',')}&significant_changes_only=0&minimal_response`
+        );
+        HISTORY_CACHE.set(cacheKey, { timestamp: Date.now(), data: historyData });
+      }
+
       const parsedGraphs: EntityGraphData[] = [];
       const pointsPerHour = this.config.points_per_hour ?? 4;
       const bucketMs = (3600 * 1000) / pointsPerHour;
